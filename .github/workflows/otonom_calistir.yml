@@ -1,0 +1,31 @@
+name: Otonom Finans Ajani
+
+on:
+  schedule:
+    # Pazartesiden Cumaya (1-5), UTC saatiyle 16:30'da (Türkiye saatiyle 19:30) çalışır.
+    - cron: '30 16 * * 1-5'
+  workflow_dispatch: # Bu satır, manuel olarak istediğiniz zaman tek tıkla çalıştırmanızı sağlar.
+
+jobs:
+  analiz_yap_ve_gonder:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kodlari Cek
+        uses: actions/checkout@v3
+
+      - name: Python Kurulumu
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Kutuphaneleri Yukle
+        run: |
+          pip install requests yfinance google-generativeai
+
+      - name: Ajanı Calistir
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python finans_ajani.py
