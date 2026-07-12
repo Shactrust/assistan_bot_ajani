@@ -21,7 +21,7 @@ def main():
         
         # 3. Google Gemini'ye Bağlanma ve Analiz
         genai.configure(api_key=GEMINI_KEY)
-        model = genai.GenerativeModel('gemini-1.5-flash')
+        model = genai.GenerativeModel('gemini-3.1-flash-lite')
         
         prompt = f"""
         Sen profesyonel, analitik ve net konuşan bir piyasa asistanısın. 
