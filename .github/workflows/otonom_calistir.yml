@@ -3,7 +3,7 @@ name: Otonom Finans Ajani
 on:
   schedule:
     # Pazartesiden Cumaya (1-5), UTC saatiyle 16:30'da (Türkiye saatiyle 19:30) çalışır.
-    - cron: '30 16 * * 1-5'
+    - cron: '0 4 * * 1-5'
   workflow_dispatch: # Bu satır, manuel olarak istediğiniz zaman tek tıkla çalıştırmanızı sağlar.
 
 jobs:
