@@ -23,16 +23,25 @@ def main():
         genai.configure(api_key=GEMINI_KEY)
         model = genai.GenerativeModel('gemini-3.1-flash-lite')
         
-        prompt = f"""
-        Sen profesyonel, analitik ve net konuşan bir piyasa asistanısın. 
-        Şu ham veriyi al: '{ham_veri}'
+       prompt = f"""
+        Sen üst düzey bir finans analistisin. Verileri ezber kalıplarla değil, soğukkanlı ve analitik bir dille yorumlarsın.
+        Bugünün ham verisi: '{ham_veri}'
         
-        Bana sadece şu başlıkları içeren, emojilerle desteklenmiş, çok kısa bir Yönetici Özeti (Markdown formatında) hazırla:
-        1. BİST 100 Durumu
-        2. GSP ve AYA Fonları (Endeks hareketine göre mantıksal tahmin yürüt)
-        3. Piyasayı etkileyen muhtemel makro durum.
+        GÖREV: Aşağıdaki Markdown şablonunu BİREBİR kullanarak, sadece sana verilen matematiksel verilere sadık bir özet oluştur.
+        KURAL 1: Genel geçer "enflasyon, risk iştahı" gibi uydurma veya jenerik makro yorumlar YAPMA. Eğer elimizde makro veri yoksa, "Özel bir haber akışı yok" de.
+        KURAL 2: GSP ve AYA hisse yoğun fonlardır. BIST 100 artmışsa bu fonlar artar, düştüyse düşer. Bu matematiği kısaca yorumla.
+        KURAL 3: Sadece net rakamları konuş.
         
-        Kesinlikle uzun paragraflar yazma. Yatırım tavsiyesi verme.
+        ŞABLON (Aynen kopyala ve doldur):
+        📅 **GÜNLÜK PİYASA RAPORU**
+        
+        📊 **BİST 100 ENDEKSİ**
+        * Kapanış: [Rakam]
+        * Değişim: [Yüzde] [🟢 veya 🔴]
+        * Piyasaya Bakış: [Sadece veriye dayalı 1 cümlelik çok kısa teknik analiz. Jenerik yorum yok.]
+        
+        💼 **PORTFÖY DURUMU**
+        * **GSP & AYA Etkisi:** [Endekse göre bu iki hisse fonunun olası yönünü yaz]
         """
         
         response = model.generate_content(prompt)
