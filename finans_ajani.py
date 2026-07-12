@@ -23,7 +23,7 @@ def main():
         genai.configure(api_key=GEMINI_KEY)
         model = genai.GenerativeModel('gemini-3.1-flash-lite')
         
-       prompt = f"""
+        prompt = f"""
         Sen üst düzey bir finans analistisin. Verileri ezber kalıplarla değil, soğukkanlı ve analitik bir dille yorumlarsın.
         Bugünün ham verisi: '{ham_veri}'
         
