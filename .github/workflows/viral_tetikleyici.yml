@@ -11,7 +11,7 @@ jobs:
         run: |
           rm -rf *
           git init
-          git remote add origin https://github.com/KULLANICI_ADIN/REPO_ADIN.git
+          git remote add origin https://github.com/Shactrust/assistan_bot_ajani.git
           git fetch
           git checkout main
 
