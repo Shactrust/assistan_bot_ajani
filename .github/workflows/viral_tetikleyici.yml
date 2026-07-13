@@ -1,0 +1,33 @@
+name: Otonom Viral Ajani
+
+on:
+  schedule:
+    - cron: '0 23 * * *'
+  workflow_dispatch: 
+
+jobs:
+  viral_analiz_yap:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kodlari Cek
+        uses: actions/checkout@v3
+
+      - name: Python Kurulumu
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Kutuphaneleri Yukle
+        run: |
+          pip install requests google-generativeai
+
+      - name: Motoru Calistir
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+        run: |
+          cd $GITHUB_WORKSPACE
+          python viral_motor.py
