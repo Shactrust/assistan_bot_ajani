@@ -31,3 +31,17 @@ jobs:
         run: |
           cd $GITHUB_WORKSPACE
           python viral_motor.py
+      - name: Kutuphaneleri Yukle
+        run: |
+          pip install requests google-generativeai
+
+      - name: GitHub'in Gordugu Dosyalari Listele (DEBUG)
+        run: ls -la
+
+      - name: Motoru Calistir
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+        run: python viral_motor.py
