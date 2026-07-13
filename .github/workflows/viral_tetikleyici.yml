@@ -7,20 +7,21 @@ jobs:
   viral_analiz_yap:
     runs-on: ubuntu-latest
     steps:
-      - name: Kodlari Cek
-        uses: actions/checkout@v3
-
-      - name: Dosya Konumunu Dogrula
+      - name: Eski Dosyalari Temizle ve Yeni Dosyalari Cek
         run: |
-          ls -F
-          pwd
+          rm -rf *
+          git init
+          git remote add origin https://github.com/KULLANICI_ADIN/REPO_ADIN.git
+          git fetch
+          git checkout main
 
-      - name: Python Kurulumu ve Motoru Calistir
+      - name: Konum Kontrolu
+        run: ls -la
+
+      - name: Motoru Calistir
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
-        run: |
-          pip install requests google-generativeai
-          python viral_motor.py
+        run: python3 viral_motor.py
