@@ -6,12 +6,15 @@ on:
 jobs:
   viral_analiz_yap:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: . # Çalışma dizinini deponun kökü olarak sabitliyoruz
     steps:
-      - name: GitHub'dan Kodlari Otomatik Cek
+      - name: Kodlari Cek
         uses: actions/checkout@v4
 
-      - name: Klasorun Icini Listele (Bana Goster)
-        run: ls -la
+      - name: Klasor Icerigini Listele
+        run: ls -R  # Buraya bakıp dosyanın nerede durduğunu teyit edeceğiz
 
       - name: Viral Motoru Calistir
         env:
