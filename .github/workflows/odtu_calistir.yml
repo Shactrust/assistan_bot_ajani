@@ -1,0 +1,33 @@
+name: Otonom ODTU Ajani
+
+on:
+  schedule:
+    # Haftanın her günü, UTC saatiyle 04:00'te (Türkiye saatiyle tam sabah 07:00) tetiklenir.
+    - cron: '0 4 * * *'
+  workflow_dispatch: # Manuel test butonunu aktif tutar.
+
+jobs:
+  mailleri_oku_ve_gonder:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kodlari Cek
+        uses: actions/checkout@v3
+
+      - name: Python Kurulumu
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Kutuphaneleri Yukle
+        run: |
+          pip install requests google-generativeai
+
+      - name: ODTU Ajanını Calistir
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ODTU_USERNAME: ${{ secrets.ODTU_USERNAME }}
+          ODTU_PASSWORD: ${{ secrets.ODTU_PASSWORD }}
+        run: python odtu_ajani.py
