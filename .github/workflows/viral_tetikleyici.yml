@@ -7,18 +7,13 @@ jobs:
   viral_analiz_yap:
     runs-on: ubuntu-latest
     steps:
-      - name: Eski Dosyalari Temizle ve Yeni Dosyalari Cek
-        run: |
-          rm -rf *
-          git init
-          git remote add origin https://github.com/Shactrust/assistan_bot_ajani.git
-          git fetch
-          git checkout main
+      - name: GitHub'dan Kodlari Otomatik Cek
+        uses: actions/checkout@v4
 
-      - name: Konum Kontrolu
+      - name: Klasorun Icini Listele (Bana Goster)
         run: ls -la
 
-      - name: Motoru Calistir
+      - name: Viral Motoru Calistir
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
