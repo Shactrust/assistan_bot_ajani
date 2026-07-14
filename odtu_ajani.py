@@ -37,6 +37,7 @@ def main():
             mail.login(ODTU_USERNAME, ODTU_PASSWORD)
             mail.select("inbox")
             
+            # Zaman aralığını standart (son 48 saat) olarak bırakıyoruz
             iki_gun_once = (datetime.date.today() - datetime.timedelta(days=2)).strftime("%d-%b-%Y")
             status, messages = mail.search(None, f'(SINCE "{iki_gun_once}")')
             
@@ -74,17 +75,20 @@ def main():
             KRİTİK: Eğer 'Son 48 saatte yeni e-posta kaydı bulunmamaktadır' verisi gelirse, "Yeni bir akademik bildirim bulunmuyor." şeklinde kısa bir cevap ver.
             
             ŞABLON:
-            🎓 **ODTÜ 48 SAATLİK E-POSTA ÖZETİ**
-            🔴 **ACİL VE AKADEMİK AJANDA**
+            🎓 ODTÜ 48 SAATLİK E-POSTA ÖZETİ
+            
+            🔴 ACİL VE AKADEMİK AJANDA
             * [Zaman] - [DERS KODU] - [Gönderen]: [Özet]
-            🟢 **GENEL BİLGİLENDİRLER**
+            
+            🟢 GENEL BİLGİLENDİRMELER
             * [Zaman] - [İçerik]
             """
             
             response = model.generate_content(prompt)
             print("Gemini analizi tamamlandı.")
             
-            payload = {"chat_id": CHAT_ID, "text": response.text, "parse_mode": "Markdown"}
+            # KRİTİK DEĞİŞİKLİK: parse_mode tamamen kaldırıldı.
+            payload = {"chat_id": CHAT_ID, "text": response.text}
             res = requests.post(f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage", data=payload)
             
             print(f"Telegram Yanıt Kodu: {res.status_code}")
@@ -98,6 +102,7 @@ def main():
             if deneme < max_deneme:
                 time.sleep(bekleme_suresi)
             else:
+                # Fallback (hata bildirim) mesajından da Markdown kurallarını çıkardık
                 requests.post(f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage", data={"chat_id": CHAT_ID, "text": f"⚠️ ODTÜ Ajanı hata: {str(e)}"})
 
 if __name__ == "__main__":
